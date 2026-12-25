@@ -7,58 +7,58 @@ Synthetic ticket set. Context tokens are estimated as characters/4 of the contex
 | baseline_private | all | 37 | 8.57 | 816.9 | 0.1 | 1.0 |
 | baseline_private | first_time | 15 | 9.2 | 975 | 0.0 | 1.0 |
 | baseline_private | repeat | 22 | 8.14 | 709.1 | 0.1 | 1.0 |
-| meko_shared | all | 37 | 7.14 | 69.4 | 95.4 | 1.0 |
-| meko_shared | first_time | 15 | 9.2 | 116.3 | 146.8 | 1.0 |
-| meko_shared | repeat | 22 | 5.73 | 37.3 | 60.3 | 1.0 |
+| meko_shared | all | 37 | 6.97 | 66.2 | 98.1 | 1.0 |
+| meko_shared | first_time | 15 | 9.2 | 116.3 | 150.6 | 1.0 |
+| meko_shared | repeat | 22 | 5.45 | 32 | 62.3 | 1.0 |
 
 | Mode | Reused fixes | Cross-agent reuse |
 |---|---|---|
 | baseline_private | 6 | 0 |
-| meko_shared | 14 | 10 |
+| meko_shared | 15 | 10 |
 
 ## Meko datapack
 
 ```json
 {
-  "datapack_name": "ev-memory-desk-569cea",
-  "datapack_id": "ffd6cbea-9c3a-4337-b02f-f3cf0a71ff91",
-  "mcp_calls": 150,
+  "datapack_name": "ev-memory-desk-00734e",
+  "datapack_id": "bbad37d1-989b-4b54-aa9a-b22dd14fc51d",
+  "mcp_calls": 147,
   "reviewer": {
-    "approved": 20,
+    "approved": 19,
     "rejected": 0,
     "human_resolutions": 2
   },
   "metrics": {
     "context_efficiency": {
-      "saved_pct": 64,
-      "tokens_saved": 200000,
-      "tokens_sent": 112000
+      "saved_pct": 67,
+      "tokens_saved": 200800,
+      "tokens_sent": 98200
     },
     "context_relevance": {
-      "high": 3,
-      "low": 341,
-      "mid": 34,
-      "relevant_pct": 10
+      "high": 4,
+      "low": 284,
+      "mid": 25,
+      "relevant_pct": 9
     },
     "context_size": {
-      "tokens": 23108,
+      "tokens": 22708,
       "knowledge": {
         "count": 13,
         "tokens": 13000
       },
       "memories": {
-        "count": 42,
-        "tokens": 8400
+        "count": 40,
+        "tokens": 8000
       },
       "conversations": {
         "count": 37,
         "tokens": 1708
       }
     },
-    "datapack_id": "ffd6cbea-9c3a-4337-b02f-f3cf0a71ff91",
-    "datapack_name": "ev-memory-desk-569cea",
+    "datapack_id": "bbad37d1-989b-4b54-aa9a-b22dd14fc51d",
+    "datapack_name": "ev-memory-desk-00734e",
     "days": 90,
-    "searches": 24,
+    "searches": 23,
     "used_default": false
   },
   "kb_status": {

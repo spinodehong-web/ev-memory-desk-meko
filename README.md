@@ -90,6 +90,7 @@ Notes on the numbers:
 - Meko's own `datapack_metrics` reported a context-efficiency saving of 62-67% for the datapack in these runs.
 - Meko reuse varies between 14 and 16 across runs because semantic search ranking varies slightly.
   The raw output of each run is in [`results/runs/`](results/runs).
+- The files in `results/` (and the demo page) are the output of run 3.
 - All tickets, fixes and knowledge-base entries are synthetic demo content written for this prototype.
   They are illustrative workflows, not manufacturer service procedures.
 

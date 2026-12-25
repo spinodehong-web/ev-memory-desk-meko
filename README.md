@@ -8,7 +8,8 @@ Built for **ContextCon: Remember Everything** (YugabyteDB / HackerEarth), theme
 **02 - Agentic support: "Never Solve It Twice"**. The scenario comes from real EV / Tesla-style diagnostic
 support work ([spinode.cc/tesla](https://www.spinode.cc/tesla)).
 
-- Live side-by-side demo page: [results/demo.html](results/demo.html) (also served at the GitHub Pages link in the repository sidebar, if enabled)
+- Live side-by-side demo page: [spinodehong-web.github.io/ev-memory-desk-meko](https://spinodehong-web.github.io/ev-memory-desk-meko/) (source: [results/demo.html](results/demo.html))
+- Demo video (4:06, narrated): [spinodehong-web.github.io/ev-memory-desk-meko/video.html](https://spinodehong-web.github.io/ev-memory-desk-meko/video.html)
 - Per-ticket decision traces: [results/decision_traces.md](results/decision_traces.md)
 - Latest comparison table: [results/results.md](results/results.md)
 

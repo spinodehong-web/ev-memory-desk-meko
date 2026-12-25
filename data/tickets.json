@@ -1,0 +1,261 @@
+[
+  {
+    "ticket_id": "T001",
+    "assigned_agent": "diag-agent-a",
+    "text": "Incoming case - power reduced message, code P0A1A stored. Vehicle waiting in bay. Scan tool code: P0A1A.",
+    "code": "P0A1A",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T002",
+    "assigned_agent": "diag-agent-b",
+    "text": "Owner says multiple modules offline, U0100 present; please advise. Scan tool code: U0100.",
+    "code": "U0100",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T003",
+    "assigned_agent": "diag-agent-c",
+    "text": "Incoming case - replace hybrid battery warning. Vehicle waiting in bay. Scan tool code: P0A80.",
+    "code": "P0A80",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T004",
+    "assigned_agent": "diag-agent-a",
+    "text": "Customer reports: isolation fault after car wash. Scan tool code: P0AA6.",
+    "code": "P0AA6",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T005",
+    "assigned_agent": "diag-agent-b",
+    "text": "Workshop ticket: unusual high-pitched whine from rear drive unit under load.",
+    "code": "P1F00",
+    "kind": "novel"
+  },
+  {
+    "ticket_id": "T006",
+    "assigned_agent": "diag-agent-c",
+    "text": "cell voltage drift alert on dash. Customer asks for a fix. Scan tool code: BMS_CELL_DRIFT.",
+    "code": "BMS_CELL_DRIFT",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T007",
+    "assigned_agent": "diag-agent-a",
+    "text": "Workshop ticket: charge cable stuck in port. Scan tool code: CHG_PORT_LOCK.",
+    "code": "CHG_PORT_LOCK",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T008",
+    "assigned_agent": "diag-agent-b",
+    "text": "Owner says TPMS warning after tire rotation; please advise. Scan tool code: TPMS_LOST.",
+    "code": "TPMS_LOST",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T009",
+    "assigned_agent": "diag-agent-c",
+    "text": "Incoming case - heat pump not warming cabin. Vehicle waiting in bay. Scan tool code: HVAC_NO_HEAT.",
+    "code": "HVAC_NO_HEAT",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T010",
+    "assigned_agent": "diag-agent-a",
+    "text": "Workshop ticket: update stuck, car asks to retry. Scan tool code: OTA_FAIL.",
+    "code": "OTA_FAIL",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T011",
+    "assigned_agent": "diag-agent-b",
+    "text": "Owner says intermittent loss of telemetry after aftermarket accessory install; please advise. Scan tool code: U0299.",
+    "code": "U0299",
+    "kind": "novel"
+  },
+  {
+    "ticket_id": "T012",
+    "assigned_agent": "diag-agent-c",
+    "text": "key fob not detected intermittently. Customer asks for a fix. Scan tool code: KEY_NOT_DETECTED.",
+    "code": "KEY_NOT_DETECTED",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T013",
+    "assigned_agent": "diag-agent-a",
+    "text": "regen weaker than usual. Customer asks for a fix. Scan tool code: BRAKE_REGEN_LIM.",
+    "code": "BRAKE_REGEN_LIM",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T014",
+    "assigned_agent": "diag-agent-b",
+    "text": "Workshop ticket: front camera blocked or blinded. Scan tool code: CAMERA_BLOCKED.",
+    "code": "CAMERA_BLOCKED",
+    "kind": "first"
+  },
+  {
+    "ticket_id": "T015",
+    "assigned_agent": "diag-agent-c",
+    "text": "car will not start, key not recognized. Customer asks for a fix.",
+    "code": "KEY_NOT_DETECTED",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T016",
+    "assigned_agent": "diag-agent-a",
+    "text": "Owner says cannot release charging connector; please advise.",
+    "code": "CHG_PORT_LOCK",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T017",
+    "assigned_agent": "diag-agent-b",
+    "text": "cell voltage drift alert on dash. Customer asks for a fix. Scan tool code: BMS_CELL_DRIFT.",
+    "code": "BMS_CELL_DRIFT",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T018",
+    "assigned_agent": "diag-agent-c",
+    "text": "Incoming case - generator control module warning after cold start. Vehicle waiting in bay. Scan tool code: P0A1A.",
+    "code": "P0A1A",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T019",
+    "assigned_agent": "diag-agent-a",
+    "text": "Owner says tire pressure sensor not detected; please advise.",
+    "code": "TPMS_LOST",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T020",
+    "assigned_agent": "diag-agent-b",
+    "text": "Workshop ticket: driver assist unavailable, camera blocked.",
+    "code": "CAMERA_BLOCKED",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T021",
+    "assigned_agent": "diag-agent-c",
+    "text": "Customer reports: cannot release charging connector.",
+    "code": "CHG_PORT_LOCK",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T022",
+    "assigned_agent": "diag-agent-a",
+    "text": "Customer reports: regenerative braking limited message.",
+    "code": "BRAKE_REGEN_LIM",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T023",
+    "assigned_agent": "diag-agent-b",
+    "text": "Workshop ticket: regenerative braking limited message.",
+    "code": "BRAKE_REGEN_LIM",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T024",
+    "assigned_agent": "diag-agent-c",
+    "text": "key fob not detected intermittently. Customer asks for a fix. Scan tool code: KEY_NOT_DETECTED.",
+    "code": "KEY_NOT_DETECTED",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T025",
+    "assigned_agent": "diag-agent-a",
+    "text": "Customer reports: range dropped sharply, P0A80.",
+    "code": "P0A80",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T026",
+    "assigned_agent": "diag-agent-b",
+    "text": "Workshop ticket: software update failed at 50%.",
+    "code": "OTA_FAIL",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T027",
+    "assigned_agent": "diag-agent-c",
+    "text": "Incoming case - multiple modules offline, U0100 present. Vehicle waiting in bay.",
+    "code": "U0100",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T028",
+    "assigned_agent": "diag-agent-a",
+    "text": "unusual high-pitched whine from rear drive unit under load. Customer asks for a fix.",
+    "code": "P1F00",
+    "kind": "repeat_after_human"
+  },
+  {
+    "ticket_id": "T029",
+    "assigned_agent": "diag-agent-b",
+    "text": "Customer reports: intermittent loss of telemetry after aftermarket accessory install.",
+    "code": "U0299",
+    "kind": "repeat_after_human"
+  },
+  {
+    "ticket_id": "T030",
+    "assigned_agent": "diag-agent-c",
+    "text": "Incoming case - HV isolation warning in wet weather. Vehicle waiting in bay.",
+    "code": "P0AA6",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T031",
+    "assigned_agent": "diag-agent-a",
+    "text": "Incoming case - HV isolation warning in wet weather. Vehicle waiting in bay.",
+    "code": "P0AA6",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T032",
+    "assigned_agent": "diag-agent-b",
+    "text": "Incoming case - multiple modules offline, U0100 present. Vehicle waiting in bay. Scan tool code: U0100.",
+    "code": "U0100",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T033",
+    "assigned_agent": "diag-agent-c",
+    "text": "driver door handle does not present in freezing rain. Customer asks for a fix.",
+    "code": "B2A10",
+    "kind": "novel"
+  },
+  {
+    "ticket_id": "T034",
+    "assigned_agent": "diag-agent-a",
+    "text": "heat pump not warming cabin. Customer asks for a fix.",
+    "code": "HVAC_NO_HEAT",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T035",
+    "assigned_agent": "diag-agent-b",
+    "text": "Owner says cabin heater blows cold; please advise.",
+    "code": "HVAC_NO_HEAT",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T036",
+    "assigned_agent": "diag-agent-c",
+    "text": "Workshop ticket: power reduced message, code P0A1A stored.",
+    "code": "P0A1A",
+    "kind": "repeat"
+  },
+  {
+    "ticket_id": "T037",
+    "assigned_agent": "diag-agent-a",
+    "text": "Customer reports: front camera blocked or blinded.",
+    "code": "CAMERA_BLOCKED",
+    "kind": "repeat"
+  }
+]

@@ -1,0 +1,4148 @@
+{
+  "summary": {
+    "baseline_private": {
+      "all": {
+        "n": 37,
+        "avg_steps": 8.57,
+        "avg_context_tokens_est": 816.9,
+        "avg_latency_ms": 0.1,
+        "accuracy": 1.0
+      },
+      "first_time": {
+        "n": 15,
+        "avg_steps": 9.2,
+        "avg_context_tokens_est": 975,
+        "avg_latency_ms": 0.0,
+        "accuracy": 1.0
+      },
+      "repeat": {
+        "n": 22,
+        "avg_steps": 8.14,
+        "avg_context_tokens_est": 709.1,
+        "avg_latency_ms": 0.1,
+        "accuracy": 1.0
+      },
+      "reused_count": 6,
+      "cross_agent_reuse": 0
+    },
+    "meko_shared": {
+      "all": {
+        "n": 37,
+        "avg_steps": 6.97,
+        "avg_context_tokens_est": 66.2,
+        "avg_latency_ms": 98.1,
+        "accuracy": 1.0
+      },
+      "first_time": {
+        "n": 15,
+        "avg_steps": 9.2,
+        "avg_context_tokens_est": 116.3,
+        "avg_latency_ms": 150.6,
+        "accuracy": 1.0
+      },
+      "repeat": {
+        "n": 22,
+        "avg_steps": 5.45,
+        "avg_context_tokens_est": 32,
+        "avg_latency_ms": 62.3,
+        "accuracy": 1.0
+      },
+      "reused_count": 15,
+      "cross_agent_reuse": 10
+    }
+  },
+  "datapack": {
+    "datapack_name": "ev-memory-desk-00734e",
+    "datapack_id": "bbad37d1-989b-4b54-aa9a-b22dd14fc51d",
+    "mcp_calls": 147,
+    "reviewer": {
+      "approved": 19,
+      "rejected": 0,
+      "human_resolutions": 2
+    },
+    "metrics": {
+      "context_efficiency": {
+        "saved_pct": 67,
+        "tokens_saved": 200800,
+        "tokens_sent": 98200
+      },
+      "context_relevance": {
+        "high": 4,
+        "low": 284,
+        "mid": 25,
+        "relevant_pct": 9
+      },
+      "context_size": {
+        "tokens": 22708,
+        "knowledge": {
+          "count": 13,
+          "tokens": 13000
+        },
+        "memories": {
+          "count": 40,
+          "tokens": 8000
+        },
+        "conversations": {
+          "count": 37,
+          "tokens": 1708
+        }
+      },
+      "datapack_id": "bbad37d1-989b-4b54-aa9a-b22dd14fc51d",
+      "datapack_name": "ev-memory-desk-00734e",
+      "days": 90,
+      "searches": 23,
+      "used_default": false
+    },
+    "kb_status": {
+      "searchable_issues": [
+        "BMS_CELL_DRIFT",
+        "BRAKE_REGEN_LIM",
+        "CAMERA_BLOCKED",
+        "CHG_PORT_LOCK",
+        "HVAC_NO_HEAT",
+        "KEY_NOT_DETECTED",
+        "OTA_FAIL",
+        "P0A1A",
+        "P0A80",
+        "P0AA6",
+        "TPMS_LOST",
+        "U0100"
+      ],
+      "expected": 12
+    }
+  },
+  "traces": {
+    "baseline_private": [
+      {
+        "ticket_id": "T001",
+        "agent": "diag-agent-a",
+        "ticket": "Incoming case - power reduced message, code P0A1A stored. Vehicle waiting in bay. Scan tool code: P0A1A.",
+        "code_in_ticket": "P0A1A",
+        "memory_hits": [],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Check 12V auxiliary battery voltage at rest; if under 12.0 V replace the 12V battery, clear codes, road test.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 975,
+        "latency_ms": 0.1,
+        "resolved_code": "P0A1A",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T002",
+        "agent": "diag-agent-b",
+        "ticket": "Owner says multiple modules offline, U0100 present; please advise. Scan tool code: U0100.",
+        "code_in_ticket": "U0100",
+        "memory_hits": [],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Measure CAN bus termination (about 60 ohm across CAN-H/CAN-L); reseat the gateway connector; re-scan.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "diagnostic check 7",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 12,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "U0100",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T003",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - replace hybrid battery warning. Vehicle waiting in bay. Scan tool code: P0A80.",
+        "code_in_ticket": "P0A80",
+        "memory_hits": [],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Read per-block voltages; if one block deviates beyond threshold, run capacity test on that block before deciding on pack service.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "diagnostic check 7",
+          "diagnostic check 8",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 13,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "P0A80",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T004",
+        "agent": "diag-agent-a",
+        "ticket": "Customer reports: isolation fault after car wash. Scan tool code: P0AA6.",
+        "code_in_ticket": "P0AA6",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Dry the charge-port area and HV connectors, run the isolation resistance test again; inspect charge-port seal.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "P0AA6",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T005",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: unusual high-pitched whine from rear drive unit under load.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "escalated_human_resolved",
+        "answer": "Human technician: rear drive-unit whine traced to a worn reduction-gear bearing; replace bearing kit and re-test under load.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "escalate to human technician",
+          "human fix written back to memory"
+        ],
+        "n_steps": 5,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "P1F00",
+        "kind": "novel",
+        "correct": true
+      },
+      {
+        "ticket_id": "T006",
+        "agent": "diag-agent-c",
+        "ticket": "cell voltage drift alert on dash. Customer asks for a fix. Scan tool code: BMS_CELL_DRIFT.",
+        "code_in_ticket": "BMS_CELL_DRIFT",
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Run a full balance charge to 100% and let the pack balance overnight; recheck cell delta next morning.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "BMS_CELL_DRIFT",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T007",
+        "agent": "diag-agent-a",
+        "ticket": "Workshop ticket: charge cable stuck in port. Scan tool code: CHG_PORT_LOCK.",
+        "code_in_ticket": "CHG_PORT_LOCK",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Use the manual release cable in the trunk, check the lock actuator for debris, re-test lock/unlock from the app.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "CHG_PORT_LOCK",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T008",
+        "agent": "diag-agent-b",
+        "ticket": "Owner says TPMS warning after tire rotation; please advise. Scan tool code: TPMS_LOST.",
+        "code_in_ticket": "TPMS_LOST",
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Relearn TPMS sensor IDs after rotation; replace sensor battery if one ID never appears.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "TPMS_LOST",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T009",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - heat pump not warming cabin. Vehicle waiting in bay. Scan tool code: HVAC_NO_HEAT.",
+        "code_in_ticket": "HVAC_NO_HEAT",
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Check coolant level in the thermal loop and run the heat-pump self test; bleed air if level is low.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "HVAC_NO_HEAT",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T010",
+        "agent": "diag-agent-a",
+        "ticket": "Workshop ticket: update stuck, car asks to retry. Scan tool code: OTA_FAIL.",
+        "code_in_ticket": "OTA_FAIL",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Connect to stable Wi-Fi, keep car awake with charger connected, retry the update; if it fails twice collect logs.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "OTA_FAIL",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T011",
+        "agent": "diag-agent-b",
+        "ticket": "Owner says intermittent loss of telemetry after aftermarket accessory install; please advise. Scan tool code: U0299.",
+        "code_in_ticket": "U0299",
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "escalated_human_resolved",
+        "answer": "Human technician: telemetry drops caused by aftermarket accessory on the diagnostic bus; remove accessory and update gateway firmware.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "escalate to human technician",
+          "human fix written back to memory"
+        ],
+        "n_steps": 5,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "U0299",
+        "kind": "novel",
+        "correct": true
+      },
+      {
+        "ticket_id": "T012",
+        "agent": "diag-agent-c",
+        "ticket": "key fob not detected intermittently. Customer asks for a fix. Scan tool code: KEY_NOT_DETECTED.",
+        "code_in_ticket": "KEY_NOT_DETECTED",
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Replace key fob coin cell, use the backup start position on the center console, re-pair the phone key.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "KEY_NOT_DETECTED",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T013",
+        "agent": "diag-agent-a",
+        "ticket": "regen weaker than usual. Customer asks for a fix. Scan tool code: BRAKE_REGEN_LIM.",
+        "code_in_ticket": "BRAKE_REGEN_LIM",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Regen is limited when the pack is cold or near full; if persistent, check brake fluid level and ABS module codes.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "BRAKE_REGEN_LIM",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T014",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: front camera blocked or blinded. Scan tool code: CAMERA_BLOCKED.",
+        "code_in_ticket": "CAMERA_BLOCKED",
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Clean the windshield in front of the camera and check for condensation; recalibrate only if the warning persists.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "CAMERA_BLOCKED",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T015",
+        "agent": "diag-agent-c",
+        "ticket": "car will not start, key not recognized. Customer asks for a fix.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-c",
+          "source_ticket": "T012",
+          "score": 0.4
+        },
+        "outcome": "reused",
+        "answer": "Replace key fob coin cell, use the backup start position on the center console, re-pair the phone key.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 0.1,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T016",
+        "agent": "diag-agent-a",
+        "ticket": "Owner says cannot release charging connector; please advise.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Use the manual release cable in the trunk, check the lock actuator for debris, re-test lock/unlock from the app.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "CHG_PORT_LOCK",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T017",
+        "agent": "diag-agent-b",
+        "ticket": "cell voltage drift alert on dash. Customer asks for a fix. Scan tool code: BMS_CELL_DRIFT.",
+        "code_in_ticket": "BMS_CELL_DRIFT",
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Run a full balance charge to 100% and let the pack balance overnight; recheck cell delta next morning.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "BMS_CELL_DRIFT",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T018",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - generator control module warning after cold start. Vehicle waiting in bay. Scan tool code: P0A1A.",
+        "code_in_ticket": "P0A1A",
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Check 12V auxiliary battery voltage at rest; if under 12.0 V replace the 12V battery, clear codes, road test.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 975,
+        "latency_ms": 0.0,
+        "resolved_code": "P0A1A",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T019",
+        "agent": "diag-agent-a",
+        "ticket": "Owner says tire pressure sensor not detected; please advise.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Relearn TPMS sensor IDs after rotation; replace sensor battery if one ID never appears.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "TPMS_LOST",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T020",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: driver assist unavailable, camera blocked.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T014",
+          "score": 0.4
+        },
+        "outcome": "reused",
+        "answer": "Clean the windshield in front of the camera and check for condensation; recalibrate only if the warning persists.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 0.1,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T021",
+        "agent": "diag-agent-c",
+        "ticket": "Customer reports: cannot release charging connector.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Use the manual release cable in the trunk, check the lock actuator for debris, re-test lock/unlock from the app.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "CHG_PORT_LOCK",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T022",
+        "agent": "diag-agent-a",
+        "ticket": "Customer reports: regenerative braking limited message.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Regen is limited when the pack is cold or near full; if persistent, check brake fluid level and ABS module codes.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "BRAKE_REGEN_LIM",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T023",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: regenerative braking limited message.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Regen is limited when the pack is cold or near full; if persistent, check brake fluid level and ABS module codes.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "BRAKE_REGEN_LIM",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T024",
+        "agent": "diag-agent-c",
+        "ticket": "key fob not detected intermittently. Customer asks for a fix. Scan tool code: KEY_NOT_DETECTED.",
+        "code_in_ticket": "KEY_NOT_DETECTED",
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-c",
+          "source_ticket": "T012",
+          "score": null
+        },
+        "outcome": "reused",
+        "answer": "Replace key fob coin cell, use the backup start position on the center console, re-pair the phone key.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 0.0,
+        "resolved_code": "KEY_NOT_DETECTED",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T025",
+        "agent": "diag-agent-a",
+        "ticket": "Customer reports: range dropped sharply, P0A80.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Read per-block voltages; if one block deviates beyond threshold, run capacity test on that block before deciding on pack service.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "diagnostic check 7",
+          "diagnostic check 8",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 13,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "P0A80",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T026",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: software update failed at 50%.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Connect to stable Wi-Fi, keep car awake with charger connected, retry the update; if it fails twice collect logs.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "OTA_FAIL",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T027",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - multiple modules offline, U0100 present. Vehicle waiting in bay.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Measure CAN bus termination (about 60 ohm across CAN-H/CAN-L); reseat the gateway connector; re-scan.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "diagnostic check 7",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 12,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "U0100",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T028",
+        "agent": "diag-agent-a",
+        "ticket": "unusual high-pitched whine from rear drive unit under load. Customer asks for a fix.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "escalated_human_resolved",
+        "answer": "Human technician: rear drive-unit whine traced to a worn reduction-gear bearing; replace bearing kit and re-test under load.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "escalate to human technician",
+          "human fix written back to memory"
+        ],
+        "n_steps": 5,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "P1F00",
+        "kind": "repeat_after_human",
+        "correct": true
+      },
+      {
+        "ticket_id": "T029",
+        "agent": "diag-agent-b",
+        "ticket": "Customer reports: intermittent loss of telemetry after aftermarket accessory install.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T011",
+          "score": 1.0
+        },
+        "outcome": "reused",
+        "answer": "Human technician: telemetry drops caused by aftermarket accessory on the diagnostic bus; remove accessory and update gateway firmware.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 0.1,
+        "resolved_code": null,
+        "kind": "repeat_after_human",
+        "correct": true
+      },
+      {
+        "ticket_id": "T030",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - HV isolation warning in wet weather. Vehicle waiting in bay.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Dry the charge-port area and HV connectors, run the isolation resistance test again; inspect charge-port seal.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "P0AA6",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T031",
+        "agent": "diag-agent-a",
+        "ticket": "Incoming case - HV isolation warning in wet weather. Vehicle waiting in bay.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Dry the charge-port area and HV connectors, run the isolation resistance test again; inspect charge-port seal.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "P0AA6",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T032",
+        "agent": "diag-agent-b",
+        "ticket": "Incoming case - multiple modules offline, U0100 present. Vehicle waiting in bay. Scan tool code: U0100.",
+        "code_in_ticket": "U0100",
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T002",
+          "score": null
+        },
+        "outcome": "reused",
+        "answer": "Measure CAN bus termination (about 60 ohm across CAN-H/CAN-L); reseat the gateway connector; re-scan.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 0.0,
+        "resolved_code": "U0100",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T033",
+        "agent": "diag-agent-c",
+        "ticket": "driver door handle does not present in freezing rain. Customer asks for a fix.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "escalated_open",
+        "answer": "Escalated to human technician; no resolution recorded yet.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "escalate to human technician"
+        ],
+        "n_steps": 4,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "B2A10",
+        "kind": "novel",
+        "correct": true
+      },
+      {
+        "ticket_id": "T034",
+        "agent": "diag-agent-a",
+        "ticket": "heat pump not warming cabin. Customer asks for a fix.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Check coolant level in the thermal loop and run the heat-pump self test; bleed air if level is low.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "HVAC_NO_HEAT",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T035",
+        "agent": "diag-agent-b",
+        "ticket": "Owner says cabin heater blows cold; please advise.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P1F00",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": null,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Check coolant level in the thermal loop and run the heat-pump self test; bleed air if level is low.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "HVAC_NO_HEAT",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T036",
+        "agent": "diag-agent-c",
+        "ticket": "Workshop ticket: power reduced message, code P0A1A stored.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": null,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-c",
+          "source_ticket": "T018",
+          "score": 0.3333333333333333
+        },
+        "outcome": "reused",
+        "answer": "Check 12V auxiliary battery voltage at rest; if under 12.0 V replace the 12V battery, clear codes, road test.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 0.1,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T037",
+        "agent": "diag-agent-a",
+        "ticket": "Customer reports: front camera blocked or blinded.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": null,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T007"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": null
+          },
+          {
+            "code": "U0100",
+            "score": null
+          },
+          {
+            "code": "P0A80",
+            "score": null
+          }
+        ],
+        "outcome": "solved_from_kb",
+        "answer": "Clean the windshield in front of the camera and check for condensation; recalibrate only if the warning persists.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 975,
+        "latency_ms": 0.2,
+        "resolved_code": "CAMERA_BLOCKED",
+        "kind": "repeat",
+        "correct": true
+      }
+    ],
+    "meko_shared": [
+      {
+        "ticket_id": "T001",
+        "agent": "diag-agent-a",
+        "ticket": "Incoming case - power reduced message, code P0A1A stored. Vehicle waiting in bay. Scan tool code: P0A1A.",
+        "code_in_ticket": "P0A1A",
+        "memory_hits": [],
+        "kb_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.9902639324160247
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 12000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Check 12V auxiliary battery voltage at rest; if under 12.0 V replace the 12V battery, clear codes, road test.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 107,
+        "latency_ms": 170.8,
+        "resolved_code": "P0A1A",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T002",
+        "agent": "diag-agent-b",
+        "ticket": "Owner says multiple modules offline, U0100 present; please advise. Scan tool code: U0100.",
+        "code_in_ticket": "U0100",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.4422507882118225,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "U0100",
+            "score": 0.9948775250772243
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 200,
+            "tokens_saved": 800
+          },
+          "tokens_saved": 11800
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Measure CAN bus termination (about 60 ohm across CAN-H/CAN-L); reseat the gateway connector; re-scan.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "diagnostic check 7",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 12,
+        "context_tokens_est": 102,
+        "latency_ms": 147.8,
+        "resolved_code": "U0100",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T003",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - replace hybrid battery warning. Vehicle waiting in bay. Scan tool code: P0A80.",
+        "code_in_ticket": "P0A80",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.659352932495804,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "U0100",
+            "score": 0.3563750386238098,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A80",
+            "score": 0.9898717924264258
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.8373679053337681
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 2000,
+          "knowledge_base": {
+            "tokens_sent": 2000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 800,
+            "tokens_saved": 1200
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 1000
+          },
+          "tokens_saved": 9200
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Read per-block voltages; if one block deviates beyond threshold, run capacity test on that block before deciding on pack service.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "diagnostic check 7",
+          "diagnostic check 8",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 13,
+        "context_tokens_est": 211,
+        "latency_ms": 138.5,
+        "resolved_code": "P0A80",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T004",
+        "agent": "diag-agent-a",
+        "ticket": "Customer reports: isolation fault after car wash. Scan tool code: P0AA6.",
+        "code_in_ticket": "P0AA6",
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": 0.44986486434936523,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.4409483075141907,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "U0100",
+            "score": 0.42982858419418335,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0AA6",
+            "score": 0.9987293424259899
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 1200,
+            "tokens_saved": 0
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 9800
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Dry the charge-port area and HV connectors, run the isolation resistance test again; inspect charge-port seal.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 101,
+        "latency_ms": 156.1,
+        "resolved_code": "P0AA6",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T005",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: unusual high-pitched whine from rear drive unit under load.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0AA6",
+            "score": 0.2283657193183899,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.22715723514556885,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.21183764934539795,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "U0100",
+            "score": 1.5348749377551636e-05
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 1400,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 10600
+        },
+        "outcome": "escalated_human_resolved",
+        "answer": "Human technician: rear drive-unit whine traced to a worn reduction-gear bearing; replace bearing kit and re-test under load.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "escalate to human technician",
+          "human fix written back to memory"
+        ],
+        "n_steps": 5,
+        "context_tokens_est": 102,
+        "latency_ms": 143.5,
+        "resolved_code": "P1F00",
+        "kind": "novel",
+        "correct": true
+      },
+      {
+        "ticket_id": "T006",
+        "agent": "diag-agent-c",
+        "ticket": "cell voltage drift alert on dash. Customer asks for a fix. Scan tool code: BMS_CELL_DRIFT.",
+        "code_in_ticket": "BMS_CELL_DRIFT",
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": 0.27090638875961304,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.21780825510095,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "P1F00",
+            "score": 0.2134137749671936,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": 0.9914633932970269
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 1600,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 10400
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Run a full balance charge to 100% and let the pack balance overnight; recheck cell delta next morning.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 104,
+        "latency_ms": 171.9,
+        "resolved_code": "BMS_CELL_DRIFT",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T007",
+        "agent": "diag-agent-a",
+        "ticket": "Workshop ticket: charge cable stuck in port. Scan tool code: CHG_PORT_LOCK.",
+        "code_in_ticket": "CHG_PORT_LOCK",
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": 0.4161369204521179,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.3962429165840149,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "U0100",
+            "score": 0.3652944564819336,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": 0.9933299315946179
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 1800,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 10200
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Use the manual release cable in the trunk, check the lock actuator for debris, re-test lock/unlock from the app.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 102,
+        "latency_ms": 151.5,
+        "resolved_code": "CHG_PORT_LOCK",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T008",
+        "agent": "diag-agent-b",
+        "ticket": "Owner says TPMS warning after tire rotation; please advise. Scan tool code: TPMS_LOST.",
+        "code_in_ticket": "TPMS_LOST",
+        "memory_hits": [
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": 0.3481115698814392,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.331712007522583,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P1F00",
+            "score": 0.3085642457008362,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "TPMS_LOST",
+            "score": 0.9962518971176727
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 2200,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 9800
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Relearn TPMS sensor IDs after rotation; replace sensor battery if one ID never appears.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 96,
+        "latency_ms": 143.9,
+        "resolved_code": "TPMS_LOST",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T009",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - heat pump not warming cabin. Vehicle waiting in bay. Scan tool code: HVAC_NO_HEAT.",
+        "code_in_ticket": "HVAC_NO_HEAT",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.384219639802323,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.36921476652656615,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "U0100",
+            "score": 0.3403274416923523,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": 0.9614206599274606
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 3000,
+            "tokens_saved": 0
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 8000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Check coolant level in the thermal loop and run the heat-pump self test; bleed air if level is low.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 96,
+        "latency_ms": 151.2,
+        "resolved_code": "HVAC_NO_HEAT",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T010",
+        "agent": "diag-agent-a",
+        "ticket": "Workshop ticket: update stuck, car asks to retry. Scan tool code: OTA_FAIL.",
+        "code_in_ticket": "OTA_FAIL",
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": 0.4992836117744446,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.4836135506629944,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.42601650953292847,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "OTA_FAIL",
+            "score": 0.9980527814676375
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 3200,
+            "tokens_saved": 0
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 7800
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Connect to stable Wi-Fi, keep car awake with charger connected, retry the update; if it fails twice collect logs.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 102,
+        "latency_ms": 147.8,
+        "resolved_code": "OTA_FAIL",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T011",
+        "agent": "diag-agent-b",
+        "ticket": "Owner says intermittent loss of telemetry after aftermarket accessory install; please advise. Scan tool code: U0299.",
+        "code_in_ticket": "U0299",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.40180933475494385,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.3715839385986328,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": 0.3044172525405884,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "U0100",
+            "score": 0.014052378284265808
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 800,
+            "tokens_saved": 200
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 10200
+        },
+        "outcome": "escalated_human_resolved",
+        "answer": "Human technician: telemetry drops caused by aftermarket accessory on the diagnostic bus; remove accessory and update gateway firmware.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "escalate to human technician",
+          "human fix written back to memory"
+        ],
+        "n_steps": 5,
+        "context_tokens_est": 102,
+        "latency_ms": 142.6,
+        "resolved_code": "U0299",
+        "kind": "novel",
+        "correct": true
+      },
+      {
+        "ticket_id": "T012",
+        "agent": "diag-agent-c",
+        "ticket": "key fob not detected intermittently. Customer asks for a fix. Scan tool code: KEY_NOT_DETECTED.",
+        "code_in_ticket": "KEY_NOT_DETECTED",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.31302934885025024,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.27217918634414673,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "U0100",
+            "score": 0.2409149408340454,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "KEY_NOT_DETECTED",
+            "score": 0.9986875992858332
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 3400,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 8600
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Replace key fob coin cell, use the backup start position on the center console, re-pair the phone key.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 104,
+        "latency_ms": 140.9,
+        "resolved_code": "KEY_NOT_DETECTED",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T013",
+        "agent": "diag-agent-a",
+        "ticket": "regen weaker than usual. Customer asks for a fix. Scan tool code: BRAKE_REGEN_LIM.",
+        "code_in_ticket": "BRAKE_REGEN_LIM",
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": 0.35903000831604004,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.34132516384124756,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "U0299",
+            "score": 0.3199703097343445,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T011"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "BRAKE_REGEN_LIM",
+            "score": 0.9970262952737858
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 4000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 8000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Regen is limited when the pack is cold or near full; if persistent, check brake fluid level and ABS module codes.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 103,
+        "latency_ms": 171.3,
+        "resolved_code": "BRAKE_REGEN_LIM",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T014",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: front camera blocked or blinded. Scan tool code: CAMERA_BLOCKED.",
+        "code_in_ticket": "CAMERA_BLOCKED",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.36623615026474,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "U0100",
+            "score": 0.31335657835006714,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "BRAKE_REGEN_LIM",
+            "score": 0.29053211212158203,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T013"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "CAMERA_BLOCKED",
+            "score": 0.9949771369247203
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 4000,
+            "tokens_saved": 0
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 7000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Clean the windshield in front of the camera and check for condensation; recalibrate only if the warning persists.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 106,
+        "latency_ms": 133.3,
+        "resolved_code": "CAMERA_BLOCKED",
+        "kind": "first",
+        "correct": true
+      },
+      {
+        "ticket_id": "T015",
+        "agent": "diag-agent-c",
+        "ticket": "car will not start, key not recognized. Customer asks for a fix.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "KEY_NOT_DETECTED",
+            "score": 0.5526644518237305,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T012"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.4288496971130371,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.3273649215698242,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-c",
+          "source_ticket": "T012",
+          "score": 0.4
+        },
+        "outcome": "reused",
+        "answer": "Replace key fob coin cell, use the backup start position on the center console, re-pair the phone key.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 22.1,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T016",
+        "agent": "diag-agent-a",
+        "ticket": "Owner says cannot release charging connector; please advise.",
+        "code_in_ticket": null,
+        "memory_hits": [],
+        "kb_hits": [
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": 0.8837432643891989
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 600,
+            "tokens_saved": 400
+          },
+          "tokens_saved": 11400
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Use the manual release cable in the trunk, check the lock actuator for debris, re-test lock/unlock from the app.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 9,
+        "context_tokens_est": 102,
+        "latency_ms": 123.1,
+        "resolved_code": "CHG_PORT_LOCK",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T017",
+        "agent": "diag-agent-b",
+        "ticket": "cell voltage drift alert on dash. Customer asks for a fix. Scan tool code: BMS_CELL_DRIFT.",
+        "code_in_ticket": "BMS_CELL_DRIFT",
+        "memory_hits": [
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": 0.9415766756913437,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": 0.38558655977249146,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          },
+          {
+            "code": "U0299",
+            "score": 0.3504032492637634,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T011"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-c",
+          "source_ticket": "T006",
+          "score": 0.9415766756913437
+        },
+        "outcome": "reused",
+        "answer": "Run a full balance charge to 100% and let the pack balance overnight; recheck cell delta next morning.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 32.6,
+        "resolved_code": "BMS_CELL_DRIFT",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T018",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - generator control module warning after cold start. Vehicle waiting in bay. Scan tool code: P0A1A.",
+        "code_in_ticket": "P0A1A",
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.66296419682665,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.5911847994367312,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": 0.3958057242088492,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-a",
+          "source_ticket": "T001",
+          "score": 0.66296419682665
+        },
+        "outcome": "reused",
+        "answer": "Check 12V auxiliary battery voltage at rest; if under 12.0 V replace the 12V battery, clear codes, road test.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 28.7,
+        "resolved_code": "P0A1A",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T019",
+        "agent": "diag-agent-a",
+        "ticket": "Owner says tire pressure sensor not detected; please advise.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "TPMS_LOST",
+            "score": 0.6866556607872971,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.28509521484375,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "CAMERA_BLOCKED",
+            "score": 0.2771819829940796,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T014"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T008",
+          "score": 0.5
+        },
+        "outcome": "reused",
+        "answer": "Relearn TPMS sensor IDs after rotation; replace sensor battery if one ID never appears.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 47.8,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T020",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: driver assist unavailable, camera blocked.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "CAMERA_BLOCKED",
+            "score": 0.6354150237142935,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T014"
+          },
+          {
+            "code": "U0100",
+            "score": 0.3252047896385193,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "U0299",
+            "score": 0.30789631605148315,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T011"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T014",
+          "score": 0.4
+        },
+        "outcome": "reused",
+        "answer": "Clean the windshield in front of the camera and check for condensation; recalibrate only if the warning persists.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 20.2,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T021",
+        "agent": "diag-agent-c",
+        "ticket": "Customer reports: cannot release charging connector.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "CHG_PORT_LOCK",
+            "score": 0.7028303900489833,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T016"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.2726876139640808,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": 0.2547510821215575,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T004"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-a",
+          "source_ticket": "T016",
+          "score": 1.0
+        },
+        "outcome": "reused",
+        "answer": "Use the manual release cable in the trunk, check the lock actuator for debris, re-test lock/unlock from the app.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 22.1,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T022",
+        "agent": "diag-agent-a",
+        "ticket": "Customer reports: regenerative braking limited message.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": 0.3064025640487671,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "P1F00",
+            "score": 0.28643888235092163,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "BRAKE_REGEN_LIM",
+            "score": 0.28567348834760353,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T013"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "BRAKE_REGEN_LIM",
+            "score": 0.991676628752517
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 4000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 8000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Regen is limited when the pack is cold or near full; if persistent, check brake fluid level and ABS module codes.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 103,
+        "latency_ms": 131.7,
+        "resolved_code": "BRAKE_REGEN_LIM",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T023",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: regenerative braking limited message.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "BRAKE_REGEN_LIM",
+            "score": 0.8123035720242401,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T022"
+          },
+          {
+            "code": "BRAKE_REGEN_LIM",
+            "score": 0.2934575896631764,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T013"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.2921783924102783,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-a",
+          "source_ticket": "T022",
+          "score": 1.0
+        },
+        "outcome": "reused",
+        "answer": "Regen is limited when the pack is cold or near full; if persistent, check brake fluid level and ABS module codes.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 14.7,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T024",
+        "agent": "diag-agent-c",
+        "ticket": "key fob not detected intermittently. Customer asks for a fix. Scan tool code: KEY_NOT_DETECTED.",
+        "code_in_ticket": "KEY_NOT_DETECTED",
+        "memory_hits": [
+          {
+            "code": "KEY_NOT_DETECTED",
+            "score": 0.7967770686334794,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T012"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.4091637134552002,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": 0.3587270975112915,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-c",
+          "source_ticket": "T012",
+          "score": 0.7967770686334794
+        },
+        "outcome": "reused",
+        "answer": "Replace key fob coin cell, use the backup start position on the center console, re-pair the phone key.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 19.0,
+        "resolved_code": "KEY_NOT_DETECTED",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T025",
+        "agent": "diag-agent-a",
+        "ticket": "Customer reports: range dropped sharply, P0A80.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "U0299",
+            "score": 0.3946329951286316,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T011"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.36298251152038574,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "U0100",
+            "score": 0.31827789545059204,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0A80",
+            "score": 0.995241341614832
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 4000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 8000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Read per-block voltages; if one block deviates beyond threshold, run capacity test on that block before deciding on pack service.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "diagnostic check 7",
+          "diagnostic check 8",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 13,
+        "context_tokens_est": 104,
+        "latency_ms": 136.0,
+        "resolved_code": "P0A80",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T026",
+        "agent": "diag-agent-b",
+        "ticket": "Workshop ticket: software update failed at 50%.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "OTA_FAIL",
+            "score": 0.5517105579434403,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T010"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.2727866768836975,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "BMS_CELL_DRIFT",
+            "score": 0.26802515983581543,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T006"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "OTA_FAIL",
+            "score": 0.9699444071756732
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 11000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Connect to stable Wi-Fi, keep car awake with charger connected, retry the update; if it fails twice collect logs.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 10,
+        "context_tokens_est": 102,
+        "latency_ms": 142.9,
+        "resolved_code": "OTA_FAIL",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T027",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - multiple modules offline, U0100 present. Vehicle waiting in bay.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": 0.7193433400783732,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.5033262541716668,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.48498337177687617,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T002",
+          "score": 1.0
+        },
+        "outcome": "reused",
+        "answer": "Measure CAN bus termination (about 60 ohm across CAN-H/CAN-L); reseat the gateway connector; re-scan.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 25.2,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T028",
+        "agent": "diag-agent-a",
+        "ticket": "unusual high-pitched whine from rear drive unit under load. Customer asks for a fix.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P1F00",
+            "score": 0.9100713861974197,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.2884964942932129,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.2579488754272461,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T005",
+          "score": 1.0
+        },
+        "outcome": "reused",
+        "answer": "Human technician: rear drive-unit whine traced to a worn reduction-gear bearing; replace bearing kit and re-test under load.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 13.1,
+        "resolved_code": null,
+        "kind": "repeat_after_human",
+        "correct": true
+      },
+      {
+        "ticket_id": "T029",
+        "agent": "diag-agent-b",
+        "ticket": "Customer reports: intermittent loss of telemetry after aftermarket accessory install.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "U0299",
+            "score": 0.8807206178862089,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T011"
+          },
+          {
+            "code": "TPMS_LOST",
+            "score": 0.3605297803878784,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T008"
+          },
+          {
+            "code": "U0100",
+            "score": 0.2847450375556946,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T011",
+          "score": 1.0
+        },
+        "outcome": "reused",
+        "answer": "Human technician: telemetry drops caused by aftermarket accessory on the diagnostic bus; remove accessory and update gateway firmware.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 18.1,
+        "resolved_code": null,
+        "kind": "repeat_after_human",
+        "correct": true
+      },
+      {
+        "ticket_id": "T030",
+        "agent": "diag-agent-c",
+        "ticket": "Incoming case - HV isolation warning in wet weather. Vehicle waiting in bay.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A80",
+            "score": 0.6282417628535604,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.4366933575099084,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": 0.41326832340655834,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T009"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0AA6",
+            "score": 0.8890666663421277
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 4000,
+            "tokens_saved": 0
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 7000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Dry the charge-port area and HV connectors, run the isolation resistance test again; inspect charge-port seal.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 101,
+        "latency_ms": 132.9,
+        "resolved_code": "P0AA6",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T031",
+        "agent": "diag-agent-a",
+        "ticket": "Incoming case - HV isolation warning in wet weather. Vehicle waiting in bay.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0AA6",
+            "score": 0.6800271819096193,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T030"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.6168940831357208,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.4225246062013592,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-c",
+          "source_ticket": "T030",
+          "score": 1.0
+        },
+        "outcome": "reused",
+        "answer": "Dry the charge-port area and HV connectors, run the isolation resistance test again; inspect charge-port seal.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 18.3,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T032",
+        "agent": "diag-agent-b",
+        "ticket": "Incoming case - multiple modules offline, U0100 present. Vehicle waiting in bay. Scan tool code: U0100.",
+        "code_in_ticket": "U0100",
+        "memory_hits": [
+          {
+            "code": "U0100",
+            "score": 0.7076512457359989,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T002"
+          },
+          {
+            "code": "U0299",
+            "score": 0.47914451360702515,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T011"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.43040917875904705,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T002",
+          "score": 0.7076512457359989
+        },
+        "outcome": "reused",
+        "answer": "Measure CAN bus termination (about 60 ohm across CAN-H/CAN-L); reseat the gateway connector; re-scan.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 14.5,
+        "resolved_code": "U0100",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T033",
+        "agent": "diag-agent-c",
+        "ticket": "driver door handle does not present in freezing rain. Customer asks for a fix.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.2679646611213684,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "CAMERA_BLOCKED",
+            "score": 0.2540649175643921,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T014"
+          },
+          {
+            "code": "P1F00",
+            "score": 0.24273788928985596,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T005"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "P0AA6",
+            "score": 0.0004319951763001801
+          },
+          {
+            "code": "CAMERA_BLOCKED",
+            "score": 0.00019507225126096968
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 2000,
+          "knowledge_base": {
+            "tokens_sent": 2000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 4000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 7000
+        },
+        "outcome": "escalated_open",
+        "answer": "Escalated to human technician; no resolution recorded yet.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "escalate to human technician"
+        ],
+        "n_steps": 4,
+        "context_tokens_est": 207,
+        "latency_ms": 147.4,
+        "resolved_code": "B2A10",
+        "kind": "novel",
+        "correct": true
+      },
+      {
+        "ticket_id": "T034",
+        "agent": "diag-agent-a",
+        "ticket": "heat pump not warming cabin. Customer asks for a fix.",
+        "code_in_ticket": null,
+        "memory_hits": [],
+        "kb_hits": [
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": 0.9976227381621708
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 4000,
+            "tokens_saved": 0
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 7000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Check coolant level in the thermal loop and run the heat-pump self test; bleed air if level is low.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 96,
+        "latency_ms": 163.6,
+        "resolved_code": "HVAC_NO_HEAT",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T035",
+        "agent": "diag-agent-b",
+        "ticket": "Owner says cabin heater blows cold; please advise.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "CAMERA_BLOCKED",
+            "score": 0.21527135372161865,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T014"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.21366262435913086,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "OTA_FAIL",
+            "score": 0.21334725618362427,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T010"
+          }
+        ],
+        "kb_hits": [
+          {
+            "code": "HVAC_NO_HEAT",
+            "score": 0.9676868892557248
+          }
+        ],
+        "meko_token_savings": {
+          "total_tokens": 1000,
+          "knowledge_base": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "memory": {
+            "tokens_sent": 4000,
+            "tokens_saved": 0
+          },
+          "conversation": {
+            "tokens_sent": 1000,
+            "tokens_saved": 0
+          },
+          "tokens_saved": 7000
+        },
+        "outcome": "solved_from_kb",
+        "answer": "Check coolant level in the thermal loop and run the heat-pump self test; bleed air if level is low.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "search knowledge base",
+          "diagnostic check 1",
+          "diagnostic check 2",
+          "diagnostic check 3",
+          "diagnostic check 4",
+          "diagnostic check 5",
+          "diagnostic check 6",
+          "submit candidate fix for human review",
+          "reviewer approved fix"
+        ],
+        "n_steps": 11,
+        "context_tokens_est": 96,
+        "latency_ms": 201.9,
+        "resolved_code": "HVAC_NO_HEAT",
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T036",
+        "agent": "diag-agent-c",
+        "ticket": "Workshop ticket: power reduced message, code P0A1A stored.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "P0A1A",
+            "score": 0.7741191008998147,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0A80",
+            "score": 0.46745431423187256,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T003"
+          },
+          {
+            "code": "U0299",
+            "score": 0.2878660559654236,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T011"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-a",
+          "source_ticket": "T001",
+          "score": 1.0
+        },
+        "outcome": "reused",
+        "answer": "Check 12V auxiliary battery voltage at rest; if under 12.0 V replace the 12V battery, clear codes, road test.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 15.9,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      },
+      {
+        "ticket_id": "T037",
+        "agent": "diag-agent-a",
+        "ticket": "Customer reports: front camera blocked or blinded.",
+        "code_in_ticket": null,
+        "memory_hits": [
+          {
+            "code": "CAMERA_BLOCKED",
+            "score": 0.8366745965266644,
+            "learned_by": "diag-agent-b",
+            "source_ticket": "T014"
+          },
+          {
+            "code": "P0A1A",
+            "score": 0.27868813276290894,
+            "learned_by": "diag-agent-a",
+            "source_ticket": "T001"
+          },
+          {
+            "code": "P0AA6",
+            "score": 0.2688930630683899,
+            "learned_by": "diag-agent-c",
+            "source_ticket": "T030"
+          }
+        ],
+        "reused_from": {
+          "learned_by": "diag-agent-b",
+          "source_ticket": "T014",
+          "score": 1.0
+        },
+        "outcome": "reused",
+        "answer": "Clean the windshield in front of the camera and check for condensation; recalibrate only if the warning persists.",
+        "steps": [
+          "triage: read ticket",
+          "search memory",
+          "reuse known fix"
+        ],
+        "n_steps": 3,
+        "context_tokens_est": 0,
+        "latency_ms": 26.5,
+        "resolved_code": null,
+        "kind": "repeat",
+        "correct": true
+      }
+    ]
+  }
+}

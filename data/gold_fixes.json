@@ -1,0 +1,39 @@
+{
+  "known": {
+    "P0A1A": "Check 12V auxiliary battery voltage at rest; if under 12.0 V replace the 12V battery, clear codes, road test.",
+    "U0100": "Measure CAN bus termination (about 60 ohm across CAN-H/CAN-L); reseat the gateway connector; re-scan.",
+    "P0A80": "Read per-block voltages; if one block deviates beyond threshold, run capacity test on that block before deciding on pack service.",
+    "P0AA6": "Dry the charge-port area and HV connectors, run the isolation resistance test again; inspect charge-port seal.",
+    "BMS_CELL_DRIFT": "Run a full balance charge to 100% and let the pack balance overnight; recheck cell delta next morning.",
+    "CHG_PORT_LOCK": "Use the manual release cable in the trunk, check the lock actuator for debris, re-test lock/unlock from the app.",
+    "TPMS_LOST": "Relearn TPMS sensor IDs after rotation; replace sensor battery if one ID never appears.",
+    "HVAC_NO_HEAT": "Check coolant level in the thermal loop and run the heat-pump self test; bleed air if level is low.",
+    "OTA_FAIL": "Connect to stable Wi-Fi, keep car awake with charger connected, retry the update; if it fails twice collect logs.",
+    "KEY_NOT_DETECTED": "Replace key fob coin cell, use the backup start position on the center console, re-pair the phone key.",
+    "BRAKE_REGEN_LIM": "Regen is limited when the pack is cold or near full; if persistent, check brake fluid level and ABS module codes.",
+    "CAMERA_BLOCKED": "Clean the windshield in front of the camera and check for condensation; recalibrate only if the warning persists."
+  },
+  "steps": {
+    "P0A1A": 6,
+    "U0100": 7,
+    "P0A80": 8,
+    "P0AA6": 6,
+    "BMS_CELL_DRIFT": 5,
+    "CHG_PORT_LOCK": 4,
+    "TPMS_LOST": 4,
+    "HVAC_NO_HEAT": 6,
+    "OTA_FAIL": 5,
+    "KEY_NOT_DETECTED": 4,
+    "BRAKE_REGEN_LIM": 5,
+    "CAMERA_BLOCKED": 4
+  },
+  "novel": {
+    "P1F00": "unusual high-pitched whine from rear drive unit under load",
+    "U0299": "intermittent loss of telemetry after aftermarket accessory install",
+    "B2A10": "driver door handle does not present in freezing rain"
+  },
+  "human_fixes": {
+    "P1F00": "Human technician: rear drive-unit whine traced to a worn reduction-gear bearing; replace bearing kit and re-test under load.",
+    "U0299": "Human technician: telemetry drops caused by aftermarket accessory on the diagnostic bus; remove accessory and update gateway firmware."
+  }
+}
